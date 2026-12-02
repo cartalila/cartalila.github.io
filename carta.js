@@ -175,6 +175,9 @@ window.LILA_CARTA = [
   { seccion: "Pastelería", categoria: "Postres", nombre: "Cheesecake de frutos rojos", precio: 15000,
     contiene: "Gluten, Lácteos", foto: "cheesecake-frutos-rojos" },
 
+  { seccion: "Pastelería", categoria: "Adiciones", nombre: "Bola de helado", precio: 2000,
+    descripcion: "Agrégala a tu postre o bebida.", contiene: "Lácteos" },
+
   // ========================= PANADERÍA Y CAFÉ =========================
   { seccion: "Panadería y café", categoria: "Panadería", nombre: "Croissant de mantequilla", precio: 5500,
     contiene: "Gluten, Lácteos, Huevo", foto: "croissant-2" },
