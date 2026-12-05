@@ -245,7 +245,7 @@ window.LILA_CARTA = [
     descripcion: "A base de tequila.",
     contiene: "Alcohol", foto: "margarita-sunrise" },
   { seccion: "Bar", categoria: "Cócteles", nombre: "Vino tinto de verano", precio: 15000,
-    contiene: "Alcohol" },
+    contiene: "Alcohol", foto: "vino-tinto-de-verano" },
 
   { seccion: "Bar", categoria: "Cervezas", nombre: "Cerveza nacional", precio: 6000,
     descripcion: "Pregunta por las marcas disponibles.",
