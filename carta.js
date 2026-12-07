@@ -53,8 +53,8 @@ window.LILA_CONFIG = {
   combina: {
     "Cocina": ["Limonada de coco", "Soda de frutos rojos", "Soda italiana de kiwi", "Limonada natural", "Mojito"],
     "Pastelería": ["Capuchino", "Americano", "Affogato", "Espresso doble"],
-    "Panadería": ["Capuchino", "Americano", "Milo caliente", "Espresso doble"],
-    "Galletas": ["Capuchino", "Milo caliente", "Affogato"],
+    "Panadería": ["Capuchino", "Americano", "Milo", "Espresso doble"],
+    "Galletas": ["Capuchino", "Milo", "Affogato"],
     "Café": ["Torta de enyucado", "Croissant de mantequilla", "Palito de queso", "Galleta con chips de chocolate"],
     "Bebidas": ["Chips de plátano criollos", "Mini patacones burger", "Pollo y aguacate"],
     "Bar": ["Chips de plátano criollos", "Mini patacones burger", "Pulled pork"]
@@ -206,8 +206,8 @@ window.LILA_CARTA = [
   { seccion: "Panadería y café", categoria: "Café", nombre: "Americano", precio: 5000 },
   { seccion: "Panadería y café", categoria: "Café", nombre: "Affogato", precio: 12000,
     contiene: "Lácteos", foto: "affogato" },
-  { seccion: "Panadería y café", categoria: "Café", nombre: "Milo caliente", precio: 10000,
-    contiene: "Gluten, Lácteos" },
+  { seccion: "Panadería y café", categoria: "Café", nombre: "Milo", precio: 10000,
+    descripcion: "Caliente o frío.", contiene: "Gluten, Lácteos", opciones: "Temperatura: Caliente | Frío" },
 
   // ============================= BEBIDAS ==============================
   { seccion: "Bebidas", categoria: "Limonadas y sodas", nombre: "Limonada natural", precio: 8000,
@@ -217,11 +217,14 @@ window.LILA_CARTA = [
   { seccion: "Bebidas", categoria: "Limonadas y sodas", nombre: "Limonada cerezada", precio: 10000,
     descripcion: "Frapé de limón con jarabe de cereza.", foto: "limonada-cerezada" },
   { seccion: "Bebidas", categoria: "Limonadas y sodas", nombre: "Soda de frutos rojos", precio: 13000,
-    descripcion: "Jarabe casero de fresa, mora y arándanos, limón, soda y hielo." },
+    descripcion: "Jarabe casero de fresa, mora y arándanos, limón, soda Bretaña o ginger y hielo.",
+    opciones: "Soda: Bretaña | Ginger; Borde: Sal pimienta | Sal Tajín" },
   { seccion: "Bebidas", categoria: "Limonadas y sodas", nombre: "Soda de frutos amarillos", precio: 13000,
-    descripcion: "Jarabe casero de maracuyá, mango y piña, limón, soda y hielo." },
+    descripcion: "Jarabe casero de maracuyá, mango y piña, limón, soda Bretaña o ginger y hielo.",
+    opciones: "Soda: Bretaña | Ginger; Borde: Sal pimienta | Sal Tajín" },
   { seccion: "Bebidas", categoria: "Limonadas y sodas", nombre: "Soda italiana de kiwi", precio: 15000,
-    descripcion: "Kiwi fresco, jarabe de kiwi, limón, soda y hielo.", foto: "soda-kiwi" },
+    descripcion: "Kiwi fresco, jarabe de kiwi, limón, soda Bretaña o ginger y hielo.",
+    opciones: "Soda: Bretaña | Ginger; Borde: Sal pimienta | Sal Tajín", foto: "soda-kiwi" },
 
   { seccion: "Bebidas", categoria: "Jugos naturales", nombre: "Jugo natural", precio: 10000,
     descripcion: "Pregunta por las frutas disponibles.",
@@ -251,7 +254,8 @@ window.LILA_CARTA = [
     descripcion: "Pregunta por las marcas disponibles.",
     contiene: "Alcohol, Gluten", foto: "cerveza-nacional" },
   { seccion: "Bar", categoria: "Cervezas", nombre: "Michelada", precio: 3000,
-    descripcion: "Preparación de limón, sal y hielo para acompañar tu cerveza (se cobra aparte)." },
+    descripcion: "Preparación de limón y hielo con borde de sal, sal pimienta o sal Tajín, para acompañar tu cerveza (se cobra aparte).",
+    opciones: "Borde: Sal pimienta | Sal Tajín | Sal" },
 
   { seccion: "Bar", categoria: "Gaseosas y agua", nombre: "Gaseosa personal", precio: 5000,
     descripcion: "Pregunta por los sabores disponibles.", foto: "gaseosa-personal" },
