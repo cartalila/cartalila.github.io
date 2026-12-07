@@ -20,6 +20,7 @@ window.LILA_CONFIG = {
   telefono: "",            // ej: "3001234567"
   instagram: "",           // Usuario sin @, ej: "lilapasteleria"
   direccion: "",           // ej: "Calle 12 # 10-25, Cereté, Córdoba"
+  ciudad: "Cereté, Córdoba", // Para Google (aparecer en búsquedas de la zona)
   mapa: "",                // Enlace de Google Maps del local
   wifi: { red: "", clave: "" },
 
@@ -40,8 +41,8 @@ window.LILA_CONFIG = {
   datosURL: "",            // Alternativa avanzada: URL directa a un CSV
   revisarCambiosCadaMin: 3,
 
-  // Fecha de esta versión de respaldo (se muestra si no hay hoja conectada)
-  versionCarta: "2026-11-13",
+  // Fecha de esta versión (si el servidor informa una fecha de publicación más nueva, se usa esa)
+  versionCarta: "2026-12-07",
 
   // Vista con la que abre la carta: "fotos" o "lista" (el cliente puede cambiarla)
   vistaInicial: "fotos",
