@@ -42,7 +42,7 @@ window.LILA_CONFIG = {
   revisarCambiosCadaMin: 3,
 
   // Fecha de esta versión (si el servidor informa una fecha de publicación más nueva, se usa esa)
-  versionCarta: "2026-12-08",
+  versionCarta: "2026-12-09",
 
   // Vista con la que abre la carta: "fotos" o "lista" (el cliente puede cambiarla)
   vistaInicial: "fotos",
@@ -218,6 +218,8 @@ window.LILA_CARTA = [
     descripcion: "Limón, crema de coco, jarabe de azúcar y hielo.", foto: "limonada-coco" },
   { seccion: "Bebidas", categoria: "Limonadas y sodas", nombre: "Limonada cerezada", precio: 10000,
     descripcion: "Frapé de limón con jarabe de cereza.", foto: "limonada-cerezada" },
+  { seccion: "Bebidas", categoria: "Limonadas y sodas", nombre: "Limonada de fresa", precio: 10000,
+    foto: "limonada-fresa" },
   { seccion: "Bebidas", categoria: "Limonadas y sodas", nombre: "Soda de frutos rojos", precio: 13000,
     descripcion: "Jarabe casero de fresa, mora y arándanos, limón, soda Bretaña o ginger y hielo.",
     opciones: "Soda: Bretaña | Ginger; Borde: Sal pimienta | Sal Tajín" },
