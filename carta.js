@@ -42,7 +42,7 @@ window.LILA_CONFIG = {
   revisarCambiosCadaMin: 3,
 
   // Fecha de esta versión (si el servidor informa una fecha de publicación más nueva, se usa esa)
-  versionCarta: "2026-12-07",
+  versionCarta: "2026-12-08",
 
   // Vista con la que abre la carta: "fotos" o "lista" (el cliente puede cambiarla)
   vistaInicial: "fotos",
@@ -58,6 +58,7 @@ window.LILA_CONFIG = {
     "Galletas": ["Capuchino", "Milo", "Affogato"],
     "Café": ["Torta de enyucado", "Croissant de mantequilla", "Palito de queso", "Galleta con chips de chocolate"],
     "Bebidas": ["Chips de plátano criollos", "Mini patacones burger", "Pollo y aguacate"],
+    "Malteadas": ["Galleta con chips de chocolate", "Croissant de mantequilla", "Palito de queso", "Torta de enyucado"],
     "Bar": ["Chips de plátano criollos", "Mini patacones burger", "Pulled pork"]
   },
 
@@ -230,6 +231,11 @@ window.LILA_CARTA = [
   { seccion: "Bebidas", categoria: "Jugos naturales", nombre: "Jugo natural", precio: 10000,
     descripcion: "Pregunta por las frutas disponibles.",
     contiene: "Lácteos (en leche)", opciones: "Preparación: En agua | En leche" },
+
+  { seccion: "Bebidas", categoria: "Malteadas", nombre: "Malteada de fresa", precio: 12000,
+    descripcion: "A base de helado.", foto: "malteada-fresa" },
+  { seccion: "Bebidas", categoria: "Malteadas", nombre: "Malteada de chocolate", precio: 12000,
+    descripcion: "A base de helado.", foto: "malteada-chocolate" },
 
   // =============================== BAR ================================
   { seccion: "Bar", categoria: "Trago insignia", destacado: "SI",
