@@ -42,14 +42,14 @@ window.LILA_CONFIG = {
   revisarCambiosCadaMin: 3,
 
   // Fecha de esta versión (si el servidor informa una fecha de publicación más nueva, se usa esa)
-  versionCarta: "2026-12-09",
+  versionCarta: "2026-12-11",
 
   // Vista con la que abre la carta: "fotos" o "lista" (el cliente puede cambiarla)
   vistaInicial: "fotos",
   // Secciones que van sobre fondo lavanda, como en la carta impresa
   seccionesLila: ["Bar"],
   // Fotos que se alternan en las ventanas de la portada (nombres de productos con foto)
-  fachada: ["Affogato", "A la burrata", "Criolla", "Chips de plátano criollos", "Tentación Lila", "Tequila sunrise", "Soda italiana de kiwi", "Capuchino", "Ensalada César", "Wrap de pollo Alfredo"],
+  fachada: ["Hamburguesa «La Consentida»", "Affogato", "A la burrata", "Criolla", "Chips de plátano criollos", "Tentación Lila", "Tequila sunrise", "Soda italiana de kiwi", "Capuchino", "Ensalada César", "Wrap de pollo Alfredo"],
   // "Combínalo con": sugerencias por categoría o sección (nombres exactos de la carta)
   combina: {
     "Cocina": ["Limonada de coco", "Soda de frutos rojos", "Soda italiana de kiwi", "Limonada natural", "Mojito"],
@@ -98,6 +98,10 @@ window.LILA_CARTA = [
     nombre: "Pastelón de maduro «La Lila»", precio: 28000,
     descripcion: "Plátano maduro asado, jamón, espinaca, mozzarella y queso costeño, envueltos en una masa dorada a la plancha.",
     contiene: "Lácteos, Huevo", foto: "pastelon" },
+  { seccion: "Cocina", categoria: "Hamburguesa insignia", destacado: "SI",
+    nombre: "Hamburguesa «La Consentida»", precio: 25000,
+    descripcion: "Jugosa carne de res a la plancha, queso cheddar fundido, cebolla caramelizada, lechuga crespa y tomate en pan brioche con ajonjolí. Con papas chips caseras y salsa Lila de la casa para acompañar.",
+    contiene: "Gluten, Lácteos, Huevo, Mostaza", foto: "hamburguesa-consentida" },
 
   { seccion: "Cocina", categoria: "Para compartir", nombre: "Chips de plátano criollos", precio: 12000,
     descripcion: "Chips de plátano verde con chorizo santarosano dorado, pico de gallo fresco y suero costeño para acompañar.",
