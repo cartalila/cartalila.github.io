@@ -100,7 +100,7 @@ window.LILA_CARTA = [
     contiene: "Lácteos, Huevo", foto: "pastelon" },
   { seccion: "Cocina", categoria: "Hamburguesa insignia", destacado: "SI",
     nombre: "Hamburguesa «La Consentida»", precio: 25000,
-    descripcion: "Jugosa carne de res a la plancha, queso cheddar fundido, cebolla caramelizada, lechuga crespa y tomate en pan brioche con ajonjolí. Con papas chips caseras y salsa Lila de la casa para acompañar.",
+    descripcion: "Jugosa carne de res a la plancha, queso cheddar fundido, cebolla caramelizada, lechuga crespa y tomate en pan suave y dorado con ajonjolí. Con papas chips caseras y salsa Lila de la casa para acompañar.",
     contiene: "Gluten, Lácteos, Huevo, Mostaza", foto: "hamburguesa-consentida" },
 
   { seccion: "Cocina", categoria: "Para compartir", nombre: "Chips de plátano criollos", precio: 12000,
