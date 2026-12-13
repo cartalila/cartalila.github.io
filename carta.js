@@ -42,7 +42,7 @@ window.LILA_CONFIG = {
   revisarCambiosCadaMin: 3,
 
   // Fecha de esta versión (si el servidor informa una fecha de publicación más nueva, se usa esa)
-  versionCarta: "2026-12-11",
+  versionCarta: "2026-12-13",
 
   // Vista con la que abre la carta: "fotos" o "lista" (el cliente puede cambiarla)
   vistaInicial: "fotos",
@@ -233,6 +233,9 @@ window.LILA_CARTA = [
   { seccion: "Bebidas", categoria: "Limonadas y sodas", nombre: "Soda italiana de kiwi", precio: 15000,
     descripcion: "Kiwi fresco, jarabe de kiwi, limón, soda Bretaña o ginger y hielo.",
     opciones: "Soda: Bretaña | Ginger; Borde: Sal pimienta | Sal Tajín", foto: "soda-kiwi" },
+  { seccion: "Bebidas", categoria: "Limonadas y sodas", nombre: "Soda italiana de frutos rojos", precio: 15000,
+    descripcion: "Frutos rojos, jarabe de frutos rojos, limón, soda Bretaña o ginger y hielo.",
+    opciones: "Soda: Bretaña | Ginger; Borde: Sal pimienta | Sal Tajín" },
 
   { seccion: "Bebidas", categoria: "Jugos naturales", nombre: "Jugo natural", precio: 10000,
     descripcion: "Pregunta por las frutas disponibles.",
