@@ -42,7 +42,7 @@ window.LILA_CONFIG = {
   revisarCambiosCadaMin: 3,
 
   // Fecha de esta versión (si el servidor informa una fecha de publicación más nueva, se usa esa)
-  versionCarta: "2026-12-13",
+  versionCarta: "2026-12-14",
 
   // Vista con la que abre la carta: "fotos" o "lista" (el cliente puede cambiarla)
   vistaInicial: "fotos",
@@ -245,6 +245,9 @@ window.LILA_CARTA = [
     descripcion: "A base de helado.", foto: "malteada-fresa" },
   { seccion: "Bebidas", categoria: "Malteadas", nombre: "Malteada de chocolate", precio: 12000,
     descripcion: "A base de helado.", foto: "malteada-chocolate" },
+  { seccion: "Bebidas", categoria: "Malteadas", nombre: "Malteada de pingüino de chocolate", precio: 13000,
+    descripcion: "Edición Navidad. A base de helado, con salsa de chocolate y un pingüino de chocolate encima.",
+    foto: "malteada-pinguino" },
 
   // =============================== BAR ================================
   { seccion: "Bar", categoria: "Trago insignia", destacado: "SI",
