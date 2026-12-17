@@ -42,7 +42,7 @@ window.LILA_CONFIG = {
   revisarCambiosCadaMin: 3,
 
   // Fecha de esta versión (si el servidor informa una fecha de publicación más nueva, se usa esa)
-  versionCarta: "2026-12-14",
+  versionCarta: "2026-12-16",
 
   // Vista con la que abre la carta: "fotos" o "lista" (el cliente puede cambiarla)
   vistaInicial: "fotos",
@@ -216,7 +216,7 @@ window.LILA_CARTA = [
     descripcion: "Caliente o frío.", contiene: "Gluten, Lácteos", opciones: "Temperatura: Caliente | Frío" },
 
   // ============================= BEBIDAS ==============================
-  { seccion: "Bebidas", categoria: "Limonadas y sodas", nombre: "Limonada natural", precio: 8000,
+  { seccion: "Bebidas", categoria: "Limonadas y sodas", nombre: "Limonada natural", precio: 6000,
     descripcion: "Limón recién exprimido, agua, azúcar y hielo." },
   { seccion: "Bebidas", categoria: "Limonadas y sodas", nombre: "Limonada de coco", precio: 10000,
     descripcion: "Limón, crema de coco, jarabe de azúcar y hielo.", foto: "limonada-coco" },
