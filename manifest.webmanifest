@@ -1,10 +1,13 @@
 {
  "name": "Lila · Pastelería · Café — Carta",
  "short_name": "Lila",
+ "description": "Carta de Lila, Pastelería · Café en Cereté, Córdoba. Sabores del Caribe, horneados con cariño.",
+ "id": "./",
  "start_url": "./",
+ "scope": "./",
  "display": "standalone",
- "background_color": "#fbf7f0",
- "theme_color": "#fbf7f0",
+ "background_color": "#faf6f0",
+ "theme_color": "#faf6f0",
  "lang": "es-CO",
  "icons": [
   {

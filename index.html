@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lila · Pastelería · Café — Carta</title>
-<meta name="description" content="Carta de Lila, Pastelería · Café. Sabores del Caribe, horneados con cariño.">
+<title>Lila · Pastelería · Café — Carta · Cereté, Córdoba</title>
+<!-- La ciudad en el título y la descripción ayuda a salir en búsquedas de la zona -->
+<meta name="description" content="Carta de Lila, Pastelería · Café en Cereté, Córdoba: cocina, pastelería, panadería, café, bebidas y bar. Sabores del Caribe, horneados con cariño.">
 <meta name="theme-color" content="#faf6f0">
 <link rel="canonical" href="https://cartalila.github.io/">
 <meta property="og:type" content="website">
@@ -12,8 +13,9 @@
 <meta property="og:locale" content="es_CO">
 <meta property="og:url" content="https://cartalila.github.io/">
 <meta property="og:title" content="Lila · Pastelería · Café — Carta">
-<meta property="og:description" content="Sabores del Caribe, horneados con cariño.">
+<meta property="og:description" content="Carta digital · Cereté, Córdoba. Sabores del Caribe, horneados con cariño.">
 <meta property="og:image" content="https://cartalila.github.io/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Lila · Pastelería · Café">
@@ -28,6 +30,8 @@
   (function(){var t;try{t=localStorage.getItem('lila.tema2')}catch(e){}
   document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light')})();
 </script>
+<!-- Datos básicos para Google aunque no ejecute JavaScript; al cargar, la página los reemplaza por la carta completa con precios -->
+<script type="application/ld+json" id="ld-carta">{"@context":"https://schema.org","@type":["Bakery","CafeOrCoffeeShop"],"name":"Lila Pastelería Café","description":"Sabores del Caribe, horneados con cariño","url":"https://cartalila.github.io/","image":"https://cartalila.github.io/og-image.jpg","servesCuisine":["Caribeña","Colombiana","Pastelería","Café"],"currenciesAccepted":"COP","address":{"@type":"PostalAddress","addressLocality":"Cereté","addressRegion":"Córdoba","addressCountry":"CO"},"hasMenu":"https://cartalila.github.io/"}</script>
 <style>
 @font-face{font-family:"Cormorant Garamond";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
@@ -58,11 +62,15 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.5 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+/* scroll-padding-top: al moverse con el teclado (Shift+Tab) el plato con foco no queda escondido bajo la barra fija (WCAG 2.4.11) */
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+/* overflow-x:clip (y hidden como respaldo): con "hidden", al abrir una hoja la barra de secciones dejaba de quedar fija arriba */
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15.5px/1.5 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden;overflow-x:clip}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 button:disabled{cursor:not-allowed}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px}
+/* Anillo de foco en dorado oscuro: el dorado claro no llegaba al contraste mínimo 3:1 sobre la crema (WCAG 1.4.11) */
+:focus-visible{outline:2px solid var(--gold-ink);outline-offset:3px;border-radius:10px}
+.story :focus-visible{outline-color:#e2c48f}
 img{display:block;max-width:100%}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -92,7 +100,16 @@ img{display:block;max-width:100%}
 .facade::after{content:"";position:absolute;left:8%;right:8%;bottom:-10px;height:1px;background:var(--line2)}
 .win{width:94px;aspect-ratio:3/4.3;border-radius:50% 50% 8px 8px / 35% 35% 8px 8px}
 .win.mid{width:124px}
+/* Mientras llega carta.js se reserva el alto de la fachada, de las historias y de la carta:
+   antes el pie de página se pintaba arriba y luego saltaba (CLS 0,36, "malo" para Google) */
+.facade:empty{height:calc(124px * 4.3 / 3)}
+.stories:empty{min-height:127px}
+#menu:empty{min-height:100vh}
 .win img{position:absolute;inset:0;opacity:0;animation:ventana 15s infinite}
+/* Tocar la fachada pausa y reanuda las fotos (WCAG 2.2.2: lo que se mueve solo debe poder pausarse) */
+.facade.pausa .win img{animation-play-state:paused}
+button.facade{width:100%;font:inherit;color:inherit;cursor:default}
+.facade .win{display:inline-block;vertical-align:bottom} /* respaldo si un navegador viejo no aplica flex a un botón */
 .win img:first-child{opacity:1}
 .win img:nth-child(1){animation-delay:var(--d0)}
 .win img:nth-child(2){animation-delay:var(--d1)}
@@ -164,7 +181,8 @@ img{display:block;max-width:100%}
 @media (hover:hover){.card:hover .arch img{transform:scale(1.05)}}
 .c-ph{position:relative}
 .c-ph .add{position:absolute;right:8px;bottom:8px;top:auto;transform:none;margin:0;box-shadow:var(--shadow-s)}
-.c-av{position:absolute;left:8px;bottom:10px;max-width:calc(100% - 64px);padding:4px 9px;border-radius:99px;background:var(--surface);font:500 11px/1.25 var(--sans);color:var(--warn);box-shadow:var(--shadow-s)}
+/* El ancho máximo dejaba sitio a un botón "+" que ya no existe: "Bajo pedido" se partía en dos líneas */
+.c-av{position:absolute;left:8px;bottom:10px;max-width:calc(100% - 16px);padding:4px 9px;border-radius:99px;background:var(--surface);font:500 11px/1.25 var(--sans);color:var(--warn);box-shadow:var(--shadow-s)}
 .c-av.hoy{color:var(--ok)}
 .c-av.pedido{color:var(--gold-ink)}
 .c-name{margin:14px 0 0;font:600 19.5px/1.15 var(--serif);text-wrap:balance}
@@ -201,6 +219,8 @@ img{display:block;max-width:100%}
 /* Especiales de la semana */
 .specials{display:flex;gap:14px;overflow-x:auto;margin:0 -18px;padding:4px 18px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
 .specials::-webkit-scrollbar{display:none}
+/* Si solo hay un especial ocupa todo el ancho (no queda un hueco a la derecha) */
+.special:only-child{flex-basis:100%}
 .special{flex:0 0 min(84%,340px);scroll-snap-align:center;background:var(--lav);padding:18px 16px 16px;border:1px solid transparent;display:flex;flex-direction:column}
 .special.is-today{background:var(--surface);border-color:var(--gold);box-shadow:var(--shadow-s)}
 .special-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -304,7 +324,8 @@ img{display:block;max-width:100%}
 .tag{display:inline-block;padding:4px 10px;border:1px solid var(--line2);border-radius:99px;font:500 11px/1.3 var(--sans);letter-spacing:.06em;color:var(--gold-ink)}
 .pair{margin:26px 0 0}
 .pair h4{margin:0 0 12px;font:italic 500 21px/1.2 var(--serif)}
-.pair-row{display:flex;gap:12px;overflow-x:auto;margin:0 -22px;padding:0 22px 4px;scrollbar-width:none}
+/* align-items:flex-start: los botones centran su contenido, y las tarjetas con nombre de 1 línea quedaban más abajo que las de 2 */
+.pair-row{display:flex;gap:12px;overflow-x:auto;margin:0 -22px;padding:0 22px 4px;scrollbar-width:none;align-items:flex-start}
 .pair-row::-webkit-scrollbar{display:none}
 .pair-card{flex:0 0 112px;text-align:left;cursor:pointer}
 .pair-card .arch{width:100%;aspect-ratio:4/5}
@@ -362,6 +383,7 @@ img{display:block;max-width:100%}
 .combo-row{display:flex;gap:12px;justify-content:center;width:100%}
 .combo-row .arch{width:30%;max-width:130px;aspect-ratio:4/5;background:#352b3d;box-shadow:0 0 0 3px #2b2232,0 0 0 4px #c9a46c}
 .combo-names{text-align:center;font:500 14px/1.5 var(--sans);color:rgba(255,255,255,.85)}
+.combo-names small{font:400 12.5px var(--sans);color:rgba(255,255,255,.62)}
 
 /* Toast y carga */
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:all .3s;background:var(--ink);color:var(--bg);padding:12px 16px 12px 18px;border-radius:99px;display:flex;align-items:center;gap:14px;font:400 14px var(--sans);box-shadow:var(--shadow);max-width:calc(100vw - 28px);white-space:nowrap}
@@ -378,6 +400,7 @@ img{display:block;max-width:100%}
   .grid{gap:24px 12px}
   .c-name{font-size:17.5px}
   .win{width:80px}.win.mid{width:104px}
+  .facade:empty{height:calc(104px * 4.3 / 3)}
   .tab{padding-left:9px;padding-right:9px}
 }
 @media (min-width:700px){
@@ -387,6 +410,7 @@ img{display:block;max-width:100%}
   .specials{margin:0 -28px;padding:4px 28px 10px}
   .grid{grid-template-columns:1fr 1fr 1fr;gap:34px 22px}
   .win{width:120px}.win.mid{width:156px}
+  .facade:empty{height:calc(156px * 4.3 / 3)}
   .sheet{bottom:20px;border-radius:28px;max-height:90vh}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.win img:not(:first-child){display:none}}
@@ -401,26 +425,28 @@ img{display:block;max-width:100%}
   <header>
     <div class="topbar">
       <span class="sp"></span>
-      <button class="icon-btn" data-act="info" aria-label="Información del local"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg></button>
+      <button class="icon-btn" data-act="info" aria-label="Información del local"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg></button>
       <button class="icon-btn" data-act="theme" id="themeBtn" aria-label="Modo noche"></button>
     </div>
     <div class="hero">
-      <h1 class="hero-logo" aria-label="Lila · Pastelería · Café"><svg viewBox="0 0 2382 2921" aria-hidden="true"><use href="#logo-cover"/></svg></h1>
-      <div class="facade" id="facade" aria-hidden="true"></div>
-      <p class="lema" id="lema"></p>
+      <!-- Texto real (oculto a la vista) dentro del h1: Google y los lectores de pantalla leen el nombre -->
+      <h1 class="hero-logo"><span class="sr">Lila · Pastelería · Café</span><svg viewBox="0 0 2382 2921" aria-hidden="true"><use href="#logo-cover"/></svg></h1>
+      <button type="button" class="facade" id="facade" data-act="facade" aria-pressed="false" aria-label="Pausar las fotos de la portada"></button>
+      <!-- El lema ya viene escrito para que no aparezca de golpe (carta.js lo reemplaza si cambia) -->
+      <p class="lema" id="lema">Sabores del Caribe, horneados con cariño</p>
       <p class="estado" id="estado" hidden><span class="dot"></span><span></span></p>
     </div>
-    <div class="stories" id="stories" aria-label="Destacados de hoy"></div>
+    <div class="stories" id="stories" role="group" aria-label="Destacados de hoy"></div>
   </header>
 
   <nav class="nav" id="nav" aria-label="Secciones de la carta">
     <div class="nav-row">
       <div class="tabs" id="tabs"></div>
       <button class="icon-btn" data-act="view" id="viewBtn" aria-label="Cambiar vista"></button>
-      <button class="icon-btn" data-act="search" aria-label="Buscar en la carta"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
+      <button class="icon-btn" data-act="search" aria-label="Buscar en la carta"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button>
     </div>
     <div class="search-row">
-      <label class="search-box"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span class="sr">Buscar</span><input id="q" type="search" placeholder="Buscar: pasta, café, postre…" autocomplete="off" enterkeyhint="search"></label>
+      <label class="search-box"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><span class="sr">Buscar</span><input id="q" type="search" placeholder="Buscar: pasta, café, postre…" autocomplete="off" enterkeyhint="search"></label>
       <button class="link-btn" data-act="search-close">Cancelar</button>
     </div>
     <div class="chips-active" id="chipsActive"></div>
@@ -429,19 +455,21 @@ img{display:block;max-width:100%}
   <div class="result-info" id="resultInfo" hidden></div>
   <main id="menu"></main>
   <div class="empty" id="empty" hidden>
-    <svg class="flor" viewBox="0 0 1185 1129"><use href="#flor"/></svg>
+    <svg class="flor" viewBox="0 0 1185 1129" aria-hidden="true"><use href="#flor"/></svg>
     <h3>No encontramos platos</h3>
-    <p>Prueba con otra palabra o quita algún filtro.</p>
+    <p>Prueba con otra palabra.</p>
     <button class="pill-btn" data-act="clear-all">Ver toda la carta</button>
   </div>
+  <!-- Anuncia a los lectores de pantalla cuántos platos encontró la búsqueda -->
+  <p class="sr" id="anuncio" role="status" aria-live="polite"></p>
 
   <footer class="foot">
     <div class="logo-s"><svg viewBox="0 0 2382 2921" aria-hidden="true"><use href="#logo-cover"/></svg></div>
     <p class="gracias" id="gracias"></p>
     <p id="avisos"></p>
     <div class="foot-actions">
-      <button class="pill-btn" data-act="share"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 13v5.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V13"/></svg>Compartir carta</button>
-      <button class="pill-btn" data-act="info"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg>Información</button>
+      <button class="pill-btn" data-act="share"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 13v5.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V13"/></svg>Compartir carta</button>
+      <button class="pill-btn" data-act="info"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg>Información</button>
     </div>
     <div class="frescura" id="frescura"><span class="dot"></span><span></span></div>
   </footer>
@@ -450,7 +478,7 @@ img{display:block;max-width:100%}
 <div class="scrim" id="scrim" data-act="close"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" tabindex="-1">
   <div class="sheet-grab" id="grab" aria-hidden="true"></div>
-  <button class="sheet-close" data-act="close" aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <button class="sheet-close" data-act="close" aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="sheet-body" id="sheetBody"></div>
   <div class="sheet-foot" id="sheetFoot" hidden></div>
 </div>
@@ -477,29 +505,30 @@ var store = {
 };
 var params; try { params = new URLSearchParams(location.search); } catch(e){ params = { get: function(){ return null; } }; }
 var reduceMotion = false; try { reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch(e){}
+/* Íconos: aria-hidden porque son adorno; el botón ya dice qué hace (si no, el lector de pantalla dice "imagen") */
 var I = {
-  plus:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
-  minus:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>',
-  x:'<svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
-  moon:'<svg class="ico" viewBox="0 0 24 24"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.2 8.2 0 1 0 20 14.6z"/></svg>',
-  sun:'<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',
-  grid:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 20V10a4 4 0 0 1 8 0v10H4zM12 20v-10a4 4 0 0 1 8 0v10h-8z"/></svg>',
-  list:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 7h11M4 12h16M4 17h13"/></svg>',
-  check:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-  clock:'<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>',
-  pin:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
-  wifi:'<svg class="ico" viewBox="0 0 24 24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.3" r=".9" fill="currentColor"/></svg>',
-  phone:'<svg class="ico" viewBox="0 0 24 24"><path d="M5 4h3.5l2 5-2.4 1.5a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
-  ig:'<svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></svg>',
-  wa:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z"/><path d="M9 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.8 1.8c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3-.1.5.7 1.2 1.6 2 2.8 2.6.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.6-.1l1.7.8c.3.1.4.2.4.4 0 .5-.2 1.2-.7 1.5-.6.5-1.4.6-2.1.4a9.6 9.6 0 0 1-6.4-6.2c-.1-.7 0-1.5.4-2.1z" fill="currentColor" stroke="none"/></svg>',
-  copy:'<svg class="ico" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>',
-  back:'<svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
-  next:'<svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>',
-  trash:'<svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
-  share:'<svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 13v5.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V13"/></svg>',
-  eye:'<svg class="ico" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
-  users:'<svg class="ico" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6.2M17.5 19.5a5.5 5.5 0 0 0-2-4.3"/></svg>',
-  dice:'<svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.1" fill="currentColor"/><circle cx="15" cy="15" r="1.1" fill="currentColor"/><circle cx="15" cy="9" r="1.1" fill="currentColor"/><circle cx="9" cy="15" r="1.1" fill="currentColor"/></svg>'
+  plus:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  minus:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>',
+  x:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+  moon:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4 8.2 8.2 0 1 0 20 14.6z"/></svg>',
+  sun:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg>',
+  grid:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10a4 4 0 0 1 8 0v10H4zM12 20v-10a4 4 0 0 1 8 0v10h-8z"/></svg>',
+  list:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h11M4 12h16M4 17h13"/></svg>',
+  check:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  clock:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>',
+  pin:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
+  wifi:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.3" r=".9" fill="currentColor"/></svg>',
+  phone:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l2 5-2.4 1.5a11 11 0 0 0 5.4 5.4L15 13.5l5 2V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',
+  ig:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor"/></svg>',
+  wa:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2z"/><path d="M9 8.3c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.8 1.8c.1.2 0 .4-.1.6l-.5.6c-.1.1-.2.3-.1.5.7 1.2 1.6 2 2.8 2.6.2.1.4.1.5-.1l.6-.7c.2-.2.3-.2.6-.1l1.7.8c.3.1.4.2.4.4 0 .5-.2 1.2-.7 1.5-.6.5-1.4.6-2.1.4a9.6 9.6 0 0 1-6.4-6.2c-.1-.7 0-1.5.4-2.1z" fill="currentColor" stroke="none"/></svg>',
+  copy:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>',
+  back:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  next:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+  trash:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+  share:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 13v5.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V13"/></svg>',
+  eye:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  users:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0"/><path d="M16 5a3.2 3.2 0 0 1 0 6.2M17.5 19.5a5.5 5.5 0 0 0-2-4.3"/></svg>',
+  dice:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.1" fill="currentColor"/><circle cx="15" cy="15" r="1.1" fill="currentColor"/><circle cx="15" cy="9" r="1.1" fill="currentColor"/><circle cx="9" cy="15" r="1.1" fill="currentColor"/></svg>'
 };
 var FLOR = '<svg class="flor" viewBox="0 0 1185 1129" aria-hidden="true"><use href="#flor"/></svg>';
 
@@ -591,8 +620,11 @@ function normalize(rows){
       grupo: g('grupo'), nota: g('nota'), destacado: /^(si|x|true|1)$/.test(norm(g('destacado'))),
       combina: g('combina'), drink: drink
     };
-    it._q = norm([nombre, it.descripcion, categoria, seccion, it.etiquetas.join(' '), it.grupo,
+    /* Texto para la búsqueda: lo propio del plato (_p) y aparte el nombre de su sección (_s) */
+    it._p = norm([nombre, it.descripcion, categoria, it.etiquetas.join(' '), it.grupo, g('dias'),
       it.opciones.map(function(o){ return o.name + ' ' + o.choices.map(function(c){ return c.label; }).join(' '); }).join(' ')].join(' '));
+    it._s = norm(seccion);
+    it._pp = ' ' + it._p.replace(/[^a-z0-9]+/g, ' '); it._ss = ' ' + it._s.replace(/[^a-z0-9]+/g, ' '); it._cc = ' ' + norm(categoria).replace(/[^a-z0-9]+/g, ' ');
     out.push(it);
   });
   return out;
@@ -600,7 +632,7 @@ function normalize(rows){
 function setItems(rows){
   var items = normalize(rows);
   if (items.length < 3) return false;
-  state.items = items; state.byId = {}; state.sections = [];
+  state.items = items; state.byId = {}; state.sections = []; Q = null;
   var secMap = {};
   items.forEach(function(it){
     state.byId[it.id] = it;
@@ -764,13 +796,22 @@ function renderFacade(){
   var pick = function(pool, n, off){ var p = pool.filter(function(i){ return pref.indexOf(i.nombre) >= 0; }).concat(pool.filter(function(i){ return pref.indexOf(i.nombre) < 0; })); var out = []; for (var k = 0; k < n && p.length; k++) out.push(p[(k * 2 + off) % p.length]); return out; };
   var cols = [pick(food, 3, 0), drinks.length >= 2 ? pick(drinks, 3, 0) : pick(food, 3, 1), pick(food, 3, 3)];
   /* Cada ventana arranca mostrando una foto distinta (la ventana ci muestra primero su foto ci):
-     esa foto se pide de inmediato y con prioridad; las demás, después. */
-  $('#facade').innerHTML = cols.map(function(list, ci){
+     esa foto se pide de inmediato y con prioridad; las demás, con prioridad baja (aparecen a los 5 s
+     y así no le quitan señal a la primera en 3G). Las ventanas son <span> porque van dentro de un botón. */
+  var fac = $('#facade');
+  fac.innerHTML = cols.map(function(list, ci){
     var base = ci * 5, first = reduceMotion ? 0 : Math.min(ci, list.length - 1);
     if (reduceMotion) list = list.slice(0, 1);
-    return '<div class="arch win' + (ci === 1 ? ' mid' : '') + ' frame" style="--d0:' + (-0.6 - base) + 's;--d1:' + (4.4 - base) + 's;--d2:' + (9.4 - base) + 's">' +
-      list.map(function(it, k){ return '<img src="' + esc(ci === 1 ? it.foto.m : it.foto.t) + '" alt="" decoding="async" ' + (k === first ? 'fetchpriority="high"' : 'loading="lazy"') + '>'; }).join('') + '</div>';
+    return '<span class="arch win' + (ci === 1 ? ' mid' : '') + ' frame" style="--d0:' + (-0.6 - base) + 's;--d1:' + (4.4 - base) + 's;--d2:' + (9.4 - base) + 's">' +
+      list.map(function(it, k){ return '<img src="' + esc(ci === 1 ? it.foto.m : it.foto.t) + '" alt="" decoding="async" ' + (k === first ? 'fetchpriority="high"' : 'loading="lazy" fetchpriority="low"') + '>'; }).join('') + '</span>';
   }).join('');
+  /* Sin movimiento (preferencia del celular) no hay nada que pausar: la fachada queda como adorno */
+  if (reduceMotion){ fac.disabled = true; fac.setAttribute('aria-hidden', 'true'); fac.removeAttribute('aria-pressed'); }
+}
+function toggleFacade(){
+  var fac = $('#facade'), on = !fac.classList.contains('pausa');
+  fac.classList.toggle('pausa', on); fac.setAttribute('aria-pressed', on ? 'true' : 'false');
+  toast(on ? 'Fotos de la portada en pausa' : 'Fotos de la portada en movimiento');
 }
 
 /* ---------- Historias ---------- */
@@ -825,18 +866,20 @@ function renderStory(){
   var g = STORIES[ST.g], s = ST.slides[ST.i], el = $('#story'), body;
   if (s.combo){
     var tot = s.combo.reduce(function(a, i){ return a + i.precio; }, 0);
-    body = '<div class="combo"><div class="combo-row">' + s.combo.map(function(i){ return archHTML(i, 'm'); }).join('') + '</div><p class="combo-names">' + s.combo.map(function(i){ return esc(i.nombre); }).join('<br>') + '</p></div>' +
+    /* Con la categoría al lado: fuera de la carta, "Zanahoria" o "Chocolate" solos no se entiende qué son */
+    body = '<div class="combo"><div class="combo-row">' + s.combo.map(function(i){ return archHTML(i, 'm'); }).join('') + '</div><p class="combo-names">' + s.combo.map(function(i){ return esc(i.nombre) + ' <small>· ' + esc(i.categoria) + '</small>'; }).join('<br>') + '</p></div>' +
       '<div class="st-shade"></div><div class="st-info"><p class="st-k">Tu combinación</p><h3>Algo salado, algo de tomar y un postre</h3><div class="st-act"><span class="p">' + money(tot) + '</span><button class="g" data-act="st-again">' + I.dice + 'Otra</button></div></div>';
   } else {
     var it = s.it, a = avail(it);
-    body = (it.foto ? '<img class="st-img" src="' + esc(it.foto.f) + '" alt="' + esc(it.nombre) + '">' : '<div class="st-img noimg"></div>') + '<div class="st-shade"></div>' +
+    /* alt vacío: el nombre ya está en el título de abajo y el lector de pantalla no lo repite */
+    body = (it.foto ? '<img class="st-img" src="' + esc(it.foto.f) + '" alt="">' : '<div class="st-img noimg"></div>') + '<div class="st-shade"></div>' +
       '<div class="st-info"><p class="st-k">' + esc(it.grupo || it.categoria) + (a.kind && a.kind !== 'hoy' ? ' · ' + esc(a.label) : '') + '</p><h3>' + esc(it.nombre) + '</h3>' + (it.descripcion ? '<p>' + esc(it.descripcion) + '</p>' : '') +
       '<div class="st-act"><span class="p">' + priceTxt(it) + '</span><button class="g" data-act="st-open" data-id="' + it.id + '">Ver plato</button>' + '</div></div>';
   }
   el.innerHTML = '<div class="story-in">' + body + '<div class="st-bars">' + ST.slides.map(function(_, k){ return '<i><b style="width:' + (k < ST.i ? 100 : 0) + '%"></b></i>'; }).join('') + '</div>' +
     '<div class="st-top">' + FLOR + '<span>' + esc(g.combo ? 'Sorpréndeme' : g.kicker) + '</span><button data-act="st-close" aria-label="Cerrar">' + I.x + '</button></div>' +
     '<button class="st-tap l" data-act="st-prev" aria-label="Anterior"></button><button class="st-tap r" data-act="st-next" aria-label="Siguiente"></button></div>';
-  cancelAnimationFrame(ST.raf); ST.t0 = performance.now(); ST.elapsed = 0; ST.paused = false;
+  cancelAnimationFrame(ST.raf); ST.t0 = performance.now(); ST.elapsed = 0; ST.paused = false; ST.pausaTeclado = false;
   var bar = $$('.st-bars b', el)[ST.i];
   var tick = function(t){
     if (!ST) return;
@@ -894,16 +937,22 @@ function renderFrescura(){
     if (!v || isNaN(v) || (state.publicada && state.publicada > v)) v = state.publicada || null;
     var fd = function(d){ try { return d.toLocaleDateString('es-CO', {day: 'numeric', month: 'long', year: 'numeric', timeZone: CFG.zonaHoraria || 'America/Bogota'}); } catch(e){ return d.toLocaleDateString('es-CO'); } };
     txt = 'Carta actualizada' + (v && !isNaN(v) ? ' · ' + fd(v) : '');
+    /* Sin señal la carta sale de lo guardado en el celular: se dice, para que nadie se confunda */
+    if (state.sinRed) txt = 'Sin conexión · carta guardada en tu celular';
+    else if (state.deGuardada) txt = 'Carta guardada en tu celular';
   }
   el.classList.toggle('vivo', live); el.lastElementChild.textContent = txt;
 }
-/* Fecha real en que se publicó la carta (la da el servidor): así nunca queda una fecha vieja */
+/* Fecha real en que se publicó la carta (la da el servidor): así nunca queda una fecha vieja.
+   Si esta consulta falla por falta de red, la carta que se ve es la guardada (modo sin internet). */
 function checkPublicada(){
   if (!window.fetch) return;
   fetch('carta.js?f=' + Date.now(), {method: 'HEAD', cache: 'no-store'}).then(function(r){
     var d = new Date(r.headers.get('last-modified') || '');
-    if (!isNaN(d) && d.getTime() <= Date.now() + 864e5){ state.publicada = d; renderFrescura(); }
-  }).catch(function(){});
+    state.sinRed = false;
+    if (!isNaN(d) && d.getTime() <= Date.now() + 864e5) state.publicada = d;
+    renderFrescura();
+  }).catch(function(){ state.sinRed = true; renderFrescura(); });
 }
 /* Datos para Google: la carta completa con precios (aparece mejor en búsquedas y mapas) */
 function renderSchema(){
@@ -935,11 +984,12 @@ function renderSchema(){
   } catch(e){}
 }
 function renderStatic(){
-  $('#lema').textContent = CFG.lema || '';
+  if (window.LILA_CONFIG) $('#lema').textContent = CFG.lema || '';
   $('#gracias').textContent = CFG.despedida || '';
   $('#avisos').textContent = [CFG.avisoPrecios, CFG.avisoAlergias].filter(Boolean).join(' ');
 }
-function renderAll(){ renderMenu(); renderFacadeOnce(); buildStories(); applyFilters(true); renderFrescura(); renderSchema(); onScroll(); }
+/* La fachada va primero: su foto central es lo más grande de la portada y así se pide antes que las de la carta */
+function renderAll(){ renderFacadeOnce(); renderMenu(); buildStories(); applyFilters(true); renderFrescura(); renderSchema(); onScroll(); }
 var facadeDone = false;
 function renderFacadeOnce(){ if (facadeDone) return; facadeDone = true; renderFacade(); }
 
@@ -951,17 +1001,45 @@ var SINONIMOS = {
   trago: ['bar', 'coctel'], coctel: ['coctel'], licor: ['bar', 'coctel', 'cerveza', 'vino'], alcohol: ['bar', 'coctel', 'cerveza', 'vino'],
   tinto: ['americano', 'espresso'], cafecito: ['cafe'], gaseosa: ['gaseosa', 'coca', 'soda'], refresco: ['gaseosa', 'soda', 'limonada', 'jugo'],
   almuerzo: ['cocina'], comida: ['cocina'], salado: ['cocina'], picar: ['compartir', 'chips', 'patacon'],
-  sandwich: ['sandwich', 'pan'], frio: ['frio', 'hielo', 'helado', 'soda', 'limonada'], caliente: ['caliente', 'cafe', 'milo', 'capuchino'],
-  vegetariano: ['ensalada'], saludable: ['saludable', 'ensalada', 'integral'], integral: ['integral']
+  sandwich: ['sandwich'], sanduche: ['sandwich'], frio: ['frio', 'hielo', 'helado', 'soda', 'limonada'], fria: ['frio', 'hielo', 'helado', 'soda', 'limonada'], caliente: ['caliente', 'cafe', 'milo', 'capuchino'],
+  vegetariano: ['ensalada'], saludable: ['saludable', 'ensalada', 'integral'], integral: ['integral'],
+  /* Formas en que la gente escribe algunos platos */
+  expreso: ['espresso'], espreso: ['espresso'], cappuccino: ['capuchino'], capuccino: ['capuchino'], capucino: ['capuchino'],
+  burger: ['burger', 'hamburguesa'], hamburguesa: ['hamburguesa', 'burger'], milkshake: ['malteada'], batido: ['malteada'],
+  cola: ['gaseosa'], coca: ['gaseosa'], cocacola: ['gaseosa'], chela: ['cerveza'], pola: ['cerveza']
 };
-function termOk(it, t){
-  if (it._q.indexOf(t) >= 0) return true;
-  var key = t.replace(/(es|s)$/, ''), syn = SINONIMOS[t] || SINONIMOS[key];
+/* Palabras de relleno que no deben impedir encontrar un plato ("torta de zanahoria" → torta + zanahoria) */
+var RELLENO = {de: 1, del: 1, la: 1, las: 1, el: 1, los: 1, con: 1, y: 1, e: 1, en: 1, a: 1, al: 1, o: 1, u: 1, un: 1, una: 1, para: 1, por: 1};
+/* Cada palabra buscada se prueba tal cual, en singular ("capuchinos" → "capuchino") y con sus sinónimos */
+function variantes(t){
+  var out = [t], key = t.replace(/(es|s)$/, '');
+  if (key !== t && key.length >= 3) out.push(key);
+  var syn = SINONIMOS[t] || SINONIMOS[key];
   if (!syn && key.length >= 4) for (var k in SINONIMOS) if (k.indexOf(key) === 0){ syn = SINONIMOS[k]; break; }
-  return !!syn && syn.some(function(w){ return it._q.indexOf(w) >= 0; });
+  return syn ? out.concat(syn) : out;
+}
+/* Se compara con el inicio de cada palabra: "te" no aparece dentro de "tomate" y "pan" no aparece
+   dentro de "acompañar" (que sin la ñ queda "acompanar"), pero "limon" sí encuentra "limonada" */
+function hay(sp, w){ return sp.indexOf(' ' + w) >= 0; }
+var Q = null;
+function prepQuery(){
+  var terms = norm(state.q).replace(/[^a-z0-9]+/g, ' ').split(/\s+/).filter(Boolean), utiles = terms.filter(function(t){ return !RELLENO[t]; });
+  if (utiles.length) terms = utiles;
+  terms = terms.map(variantes);
+  /* El nombre de la sección solo cuenta si ninguna categoría de esa sección coincide: así "café" muestra
+     la categoría Café y no todo "Panadería y café", y "bebidas" sigue mostrando toda la sección aunque
+     algún día una descripción diga "bebida" */
+  var propio = {};
+  terms.forEach(function(vs){ vs.forEach(function(w){ state.items.forEach(function(it){ if (hay(it._cc, w)) propio[it.seccion + '|' + w] = 1; }); }); });
+  Q = {q: state.q, terms: terms, propio: propio};
+}
+function termOk(it, vs){
+  for (var i = 0; i < vs.length; i++) if (hay(it._pp, vs[i])) return true;
+  for (i = 0; i < vs.length; i++) if (!Q.propio[it.seccion + '|' + vs[i]] && hay(it._ss, vs[i])) return true;
+  return false;
 }
 function passes(it){
-  if (state.q){ var terms = norm(state.q).split(/\s+/).filter(Boolean); for (var i = 0; i < terms.length; i++) if (!termOk(it, terms[i])) return false; }
+  if (state.q){ if (!Q || Q.q !== state.q) prepQuery(); for (var i = 0; i < Q.terms.length; i++) if (!termOk(it, Q.terms[i])) return false; }
   for (var j = 0; j < state.excl.length; j++){ var code = state.excl[j]; for (var k = 0; k < it.contiene.length; k++) if (it.contiene[k].code === code && !it.contiene[k].cond) return false; }
   if (state.soloDisp && !avail(it).ok) return false;
   return true;
@@ -979,9 +1057,13 @@ function applyFilters(silent){
   ri.textContent = n + (n === 1 ? ' plato' : ' platos') + (state.q ? ' para “' + state.q + '”' : '') + (state.excl.length ? ' · según los ingredientes declarados' : '');
   $('#chipsActive').innerHTML = state.excl.map(function(c){ return '<button class="chip-x" data-act="unexcl" data-code="' + c + '">' + esc(ALG[c].sin) + I.x + '</button>'; }).join('') + (state.soloDisp ? '<button class="chip-x" data-act="unsolo">Disponible ahora' + I.x + '</button>' : '');
   $$('#tabs .tab').forEach(function(t){ var s = document.getElementById(t.getAttribute('data-target')); t.hidden = !s || s.hidden; });
+  anunciar(state.q ? (n ? ri.textContent : 'No encontramos platos para “' + state.q + '”') : '');
   if (!silent) onScroll();
   return n;
 }
+/* El lector de pantalla oye el resultado cuando la persona deja de escribir (no en cada letra) */
+var anuncioT = null;
+function anunciar(txt){ clearTimeout(anuncioT); var el = $('#anuncio'); if (!txt){ el.textContent = ''; return; } anuncioT = setTimeout(function(){ el.textContent = txt; }, 900); }
 function countWith(excl, solo){ var se = state.excl, ss = state.soloDisp; state.excl = excl; state.soloDisp = solo; var n = state.items.filter(passes).length; state.excl = se; state.soloDisp = ss; return n; }
 
 /* =================== navegación =================== */
@@ -989,7 +1071,7 @@ function navH(){ return $('#nav').getBoundingClientRect().height; }
 var lastActive = '', spyLock = 0;
 function setActiveTab(cur){
   if (cur === lastActive) return; lastActive = cur;
-  $$('#tabs .tab').forEach(function(t){ var on = t.getAttribute('data-target') === cur; t.classList.toggle('on', on); if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); if (on){ var tabs = $('#tabs'); tabs.scrollTo({left: t.offsetLeft - tabs.clientWidth / 2 + t.clientWidth / 2, behavior: 'smooth'}); } });
+  $$('#tabs .tab').forEach(function(t){ var on = t.getAttribute('data-target') === cur; t.classList.toggle('on', on); if (on) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); if (on){ var tabs = $('#tabs'); tabs.scrollTo({left: t.offsetLeft - tabs.clientWidth / 2 + t.clientWidth / 2, behavior: reduceMotion ? 'auto' : 'smooth'}); } });
 }
 function onScroll(){
   var nav = $('#nav'), top = nav.getBoundingClientRect().top;
@@ -1107,9 +1189,9 @@ function openInfo(){
   if (c.whatsapp) li.push('<li>' + I.wa + '<div><b>WhatsApp</b><small><a href="https://wa.me/' + esc(String(c.whatsapp).replace(/\D/g, '')) + '" target="_blank" rel="noopener">Escríbenos</a></small></div></li>');
   if (c.telefono) li.push('<li>' + I.phone + '<div><b>Teléfono</b><small><a href="tel:' + esc(String(c.telefono).replace(/[^\d+]/g, '')) + '">' + esc(c.telefono) + '</a></small></div></li>');
   if (c.instagram) li.push('<li>' + I.ig + '<div><b>Instagram</b><small><a href="https://instagram.com/' + esc(String(c.instagram).replace(/^@/, '')) + '" target="_blank" rel="noopener">@' + esc(String(c.instagram).replace(/^@/, '')) + '</a></small></div></li>');
-  var body = '<div style="width:96px;margin:6px auto 0;color:var(--gold)"><svg viewBox="0 0 2382 2921" style="width:100%;height:auto"><use href="#logo-cover"/></svg></div>' +
+  var body = '<div style="width:96px;margin:6px auto 0;color:var(--gold)"><svg viewBox="0 0 2382 2921" style="width:100%;height:auto" aria-hidden="true"><use href="#logo-cover"/></svg></div>' +
     '<h3 class="sr" id="sheetTitle">Información</h3>' + (c.historia ? '<p class="historia">' + esc(c.historia) + '</p>' : '') +
-    (li.length ? '<ul class="info-list">' + li.join('') + '</ul>' : '') + '<div class="d-box" style="margin-top:18px">' + esc(c.avisoAlergias || '') + '</div>';
+    (li.length ? '<ul class="info-list">' + li.join('') + '</ul>' : '') + (c.avisoAlergias ? '<div class="d-box" style="margin-top:18px">' + esc(c.avisoAlergias) + '</div>' : '');
   openSheet('info', body, '<button class="btn btn-ghost" style="width:100%" data-act="share">' + I.share + 'Compartir la carta</button>');
 }
 
@@ -1135,10 +1217,12 @@ document.addEventListener('click', function(e){
     case 'tab': spyLock = Date.now() + 900; setActiveTab(el.getAttribute('data-target')); goTo(document.getElementById(el.getAttribute('data-target'))); break;
     case 'view': { var a = scrollAnchor(); state.view = state.view === 'fotos' ? 'lista' : 'fotos'; store.set('lila.vista', state.view); renderMenu(); applyFilters(true); restoreAnchor(a); onScroll(); toast(state.view === 'fotos' ? 'Vista con fotos' : 'Vista de lista, como la carta impresa'); break; }
     case 'search': $('#nav').classList.add('searching'); setTimeout(function(){ $('#q').focus(); }, 30); if ($('#nav').getBoundingClientRect().top > 0) goTo($('#menu')); break;
-    case 'search-close': $('#q').value = ''; state.q = ''; $('#nav').classList.remove('searching'); applyFilters(); break;
+    case 'search-close': $('#q').value = ''; state.q = ''; $('#nav').classList.remove('searching'); applyFilters(); devolverFocoBusqueda(); break;
+    case 'facade': toggleFacade(); break;
+    case 'reload': location.reload(); break;
     case 'unexcl': state.excl = state.excl.filter(function(x){ return x !== el.getAttribute('data-code'); }); store.set('lila.filtros', {excl: state.excl}); applyFilters(); break;
     case 'unsolo': state.soloDisp = false; applyFilters(); break;
-    case 'clear-all': state.excl = []; state.soloDisp = false; state.q = ''; $('#q').value = ''; $('#nav').classList.remove('searching'); store.set('lila.filtros', {excl: []}); applyFilters(); break;
+    case 'clear-all': { var buscando = $('#nav').classList.contains('searching'); state.excl = []; state.soloDisp = false; state.q = ''; $('#q').value = ''; $('#nav').classList.remove('searching'); store.set('lila.filtros', {excl: []}); applyFilters(); if (buscando) devolverFocoBusqueda(); break; }
     case 'info': openInfo(); break;
     case 'theme': { var d = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', d); try { localStorage.setItem('lila.tema2', d); } catch(err){} setThemeIcon(); break; }
     case 'share': { var url = location.origin + location.pathname, data = {title: (CFG.nombre || 'Lila') + ' · Carta', text: CFG.lema || '', url: url}; if (navigator.share) navigator.share(data).catch(function(){}); else copyText(url, 'Enlace copiado'); break; }
@@ -1153,6 +1237,15 @@ document.addEventListener('click', function(e){
     case 'st-again': if (ST){ ST.slides = [{combo: pickCombo()}]; ST.i = 0; renderStory(); } break;
   }
 });
+/* Al cerrar la búsqueda, el foco vuelve a la lupa (antes se quedaba en un botón ya oculto y el teclado o
+   el lector de pantalla quedaban "perdidos"). Con el dedo solo se cierra el teclado del celular. */
+var conTeclado = false;
+document.addEventListener('keydown', function(){ conTeclado = true; }, true);
+document.addEventListener('pointerdown', function(){ conTeclado = false; }, true);
+function devolverFocoBusqueda(){
+  var b = $('[data-act=search]');
+  if (conTeclado && b) b.focus({preventScroll: true}); else if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+}
 function copyText(t, msg){
   var done = function(){ toast(msg); };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function(){ fallbackCopy(t); done(); });
@@ -1170,6 +1263,8 @@ document.addEventListener('keydown', function(e){
       if (!e.shiftKey && (!inside || document.activeElement === last)){ e.preventDefault(); first.focus(); return; }
     }
   }
+  /* En las historias, la barra espaciadora pausa y reanuda (con el dedo: mantener presionado) */
+  if (ST && e.key === ' ' && e.target === $('#story')){ e.preventDefault(); ST.paused = !ST.paused; ST.pausaTeclado = ST.paused; toast(ST.paused ? 'Historia en pausa' : 'Historia reanudada'); return; }
   if (ST){ if (e.key === 'ArrowRight') storyStep(1); else if (e.key === 'ArrowLeft') storyStep(-1); else if (e.key === 'Escape') closeStory(); return; }
   if (sheetKind === 'detail' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !/TEXTAREA|INPUT/.test(e.target.tagName)) detailGo(e.key === 'ArrowRight' ? 1 : -1);
   if (e.key === 'Escape'){ if (sheetKind) closeSheet(); else if ($('#nav').classList.contains('searching')) $('[data-act=search-close]').click(); }
@@ -1178,7 +1273,7 @@ document.addEventListener('keydown', function(e){
 (function(){
   var s = $('#story');
   s.addEventListener('pointerdown', function(e){ if (ST && !e.target.closest('button:not(.st-tap)')) ST.paused = true; });
-  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){ s.addEventListener(ev, function(){ if (ST) ST.paused = false; }); });
+  ['pointerup','pointercancel','pointerleave'].forEach(function(ev){ s.addEventListener(ev, function(){ if (ST && !ST.pausaTeclado) ST.paused = false; }); });
   var y0 = null;
   s.addEventListener('touchstart', function(e){ y0 = e.touches[0].clientY; }, {passive: true});
   s.addEventListener('touchend', function(e){ if (y0 != null && e.changedTouches[0].clientY - y0 > 90) closeStory(); y0 = null; });
@@ -1219,6 +1314,16 @@ function registerSW(){
     if (reg.active && urls.length) reg.active.postMessage({guardar: urls});
   }).catch(function(e){ console.warn('[Lila] Sin modo sin internet:', e && e.message); });
 }
+/* Si carta.js no llegó (sin señal y sin copia guardada) o tiene un error de escritura (una coma o
+   comilla de más), antes se veía "No encontramos platos · quita algún filtro". Ahora se explica y
+   se ofrece reintentar; en la consola queda la pista para quien edita carta.js. */
+function renderError(){
+  console.error('[Lila] No se pudo mostrar la carta: carta.js no cargó o tiene un error de escritura. Revisa comas, comillas y llaves en carta.js.');
+  $('#loader').classList.add('hide');
+  $('#facade').hidden = true; $('#stories').hidden = true; $('#nav').hidden = true; $('#empty').hidden = true; $('#resultInfo').hidden = true;
+  $('#menu').innerHTML = '<div class="empty" role="alert">' + FLOR + '<h3>No pudimos cargar la carta</h3><p>Revisa tu señal o vuelve a intentarlo en un momento.</p><button class="pill-btn" data-act="reload">Volver a intentar</button></div>';
+  $('#frescura').hidden = true;
+}
 function boot(){
   setThemeIcon();
   state.view = store.get('lila.vista', CFG.vistaInicial === 'lista' ? 'lista' : 'fotos') === 'lista' ? 'lista' : 'fotos';
@@ -1229,7 +1334,8 @@ function boot(){
   state.source = 'local';
   if (url && cache && cache.url === url && cache.rows && normalize(cache.rows).length >= 3){ rows = cache.rows; state.source = 'cache'; state.checkedAt = cache.t; }
   var finish = function(){
-    setItems(rows); state.rowsSig = state.source === 'local' ? '' : JSON.stringify(rows);
+    if (!setItems(rows)){ renderError(); return; }
+    state.rowsSig = state.source === 'local' ? '' : JSON.stringify(rows);
     renderAll(); $('#loader').classList.add('hide');
     openFromLink(); checkPublicada();
     if (url){
@@ -1244,10 +1350,14 @@ function boot(){
     fetchRows(url, 2600).then(function(r){ rows = r; state.source = 'hoja'; state.checkedAt = Date.now(); store.set('lila.carta.cache', {url: url, t: state.checkedAt, rows: r}); })
       .catch(function(e){ console.warn('[Lila] Usando la carta de respaldo:', e.message); }).then(finish);
   } else finish();
-  setInterval(function(){ var d = NOW.dow; NOW = nowParts(); renderEstado(); if (d !== NOW.dow) renderAll(); }, 60000);
+  /* Al cambiar el día se redibuja la carta (especiales de hoy); si no hay carta (pantalla de error) se deja el aviso */
+  setInterval(function(){ var d = NOW.dow; NOW = nowParts(); renderEstado(); if (d !== NOW.dow && state.items.length) renderAll(); }, 60000);
 }
 boot();
 if (document.readyState === 'complete') registerSW(); else window.addEventListener('load', registerSW);
+/* Cuando vuelve la señal se quita el aviso de "Sin conexión"; lo que se ve sigue siendo la copia guardada
+   (al volver a abrir la carta con señal llega la última), así que no se dice "actualizada" */
+window.addEventListener('online', function(){ if (state.items.length && state.sinRed){ state.sinRed = false; state.deGuardada = true; renderFrescura(); } });
 })();
 
 </script>
