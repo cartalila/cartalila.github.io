@@ -56,9 +56,9 @@ window.LILA_CONFIG = {
     "Pastelería": ["Capuchino", "Americano", "Affogato", "Espresso doble"],
     "Panadería": ["Capuchino", "Americano", "Milo", "Espresso doble"],
     "Galletas": ["Capuchino", "Milo", "Affogato"],
-    "Café": ["Torta de enyucado", "Croissant de mantequilla", "Palito de queso", "Galleta con chips de chocolate"],
-    "Bebidas": ["Chips de plátano criollos", "Mini patacones burger", "Pollo y aguacate"],
-    "Malteadas": ["Galleta con chips de chocolate", "Croissant de mantequilla", "Palito de queso", "Torta de enyucado"],
+    "Café": ["Pastel de pollo", "Pastel de carne", "Galleta con chips de chocolate"],
+    "Bebidas": ["Chips de plátano criollos", "Mini patacones burger", "Pulled pork"],
+    "Malteadas": ["Galleta con chips de chocolate", "Brownie con helado", "Pastel de pollo"],
     "Bar": ["Chips de plátano criollos", "Mini patacones burger", "Pulled pork"]
   },
 
@@ -110,10 +110,6 @@ window.LILA_CARTA = [
     descripcion: "4 unidades. Patacón de plátano verde, carne de res y cerdo, mozzarella, lechuga y cebolla caramelizada. Con salsa Lila de la casa para acompañar.",
     contiene: "Gluten, Lácteos, Huevo, Mostaza", foto: "mini-patacones" },
 
-  { seccion: "Cocina", categoria: "Sándwiches", nombre: "Pollo y aguacate", precio: 22000,
-    descripcion: "Pan brioche o integral de semillas, pechuga de pollo asada, aguacate, lechuga, tomate y salsa especial Lila.",
-    contiene: "Gluten, Lácteos, Huevo, Mostaza", etiquetas: "Opción integral",
-    opciones: "Pan: Brioche | Integral de semillas", foto: "sandwich-pollo-aguacate" },
   { seccion: "Cocina", categoria: "Sándwiches", nombre: "Pulled pork", precio: 28000,
     descripcion: "Pan brioche relleno de bondiola de cerdo desmechada en salsa BBQ, cebolla caramelizada, ensalada coleslaw y lechuga.",
     contiene: "Gluten, Lácteos, Huevo", foto: "sandwich-pulled-pork" },
@@ -159,11 +155,6 @@ window.LILA_CARTA = [
     nombre: "Muffin de banano", precio: 7000,
     contiene: "Huevo, Frutos secos", foto: "muffin-banano" },
 
-  { seccion: "Pastelería", categoria: "En honor a Lila", destacado: "SI",
-    nombre: "Torta de enyucado", precio: 10000,
-    descripcion: "Receta de la casa: yuca rallada, coco, queso costeño, mantequilla, leche de coco, azúcar y anís.",
-    contiene: "Lácteos" },
-
   { seccion: "Pastelería", categoria: "Tortas", nombre: "Chocolate", precio: 10000,
     contiene: "Gluten, Lácteos, Huevo", foto: "torta-chocolate" },
   { seccion: "Pastelería", categoria: "Tortas", nombre: "Vainilla", precio: 10000,
@@ -178,17 +169,11 @@ window.LILA_CARTA = [
   { seccion: "Pastelería", categoria: "Postres", nombre: "Brownie con helado", precio: 12000,
     nota: "Hasta agotar existencias.", contiene: "Gluten, Lácteos, Huevo", foto: "brownie-con-helado" },
   { seccion: "Pastelería", categoria: "Postres", nombre: "Cuchareable de red velvet", precio: 15000, foto: "cuchareable-red-velvet" },
-  { seccion: "Pastelería", categoria: "Postres", nombre: "Cheesecake de frutos rojos", precio: 15000,
-    contiene: "Gluten, Lácteos", foto: "cheesecake-frutos-rojos" },
 
   { seccion: "Pastelería", categoria: "Adiciones", nombre: "Bola de helado", precio: 2000,
     descripcion: "Agrégala a tu postre o bebida.", contiene: "Lácteos" },
 
   // ========================= PANADERÍA Y CAFÉ =========================
-  { seccion: "Panadería y café", categoria: "Panadería", nombre: "Croissant de mantequilla", precio: 5500,
-    contiene: "Gluten, Lácteos, Huevo", foto: "croissant-2" },
-  { seccion: "Panadería y café", categoria: "Panadería", nombre: "Palito de queso", precio: 4500,
-    contiene: "Gluten, Lácteos, Huevo", foto: "palito-de-queso-2" },
   { seccion: "Panadería y café", categoria: "Panadería", nombre: "Pastel de carne", precio: 5000,
     contiene: "Gluten, Lácteos, Huevo", foto: "pastel-de-carne-2" },
   { seccion: "Panadería y café", categoria: "Panadería", nombre: "Pastel de pollo", precio: 5000,
@@ -196,8 +181,6 @@ window.LILA_CARTA = [
 
   { seccion: "Panadería y café", categoria: "Galletas", nombre: "Galleta con chips de chocolate", precio: 5000,
     contiene: "Gluten, Lácteos, Huevo", foto: "galleta-chips" },
-  { seccion: "Panadería y café", categoria: "Galletas", nombre: "Galleta craquelada de chocolate", precio: 5000,
-    contiene: "Gluten, Lácteos, Huevo", foto: "galleta-craquelada" },
 
   { seccion: "Panadería y café", categoria: "Mugs para pintar", nombre: "Mug personalizable", precio: 10000,
     descripcion: "Escoge tu mug y píntalo aquí, en Lila.", foto: "mugs-para-pintar" },
@@ -251,7 +234,8 @@ window.LILA_CARTA = [
 
   // =============================== BAR ================================
   { seccion: "Bar", categoria: "Trago insignia", destacado: "SI",
-    nombre: "Tentación Lila", precio: 24000,
+    nombre: "Tentación Lila", precio: 24000, etiquetas: "2×1 siempre",
+    descripcion: "Pides una y te llevan dos.",
     contiene: "Alcohol", foto: "tentacion-lila" },
 
   { seccion: "Bar", categoria: "Cócteles", nombre: "Margarita", precio: 20000,
