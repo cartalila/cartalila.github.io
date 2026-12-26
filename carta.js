@@ -177,6 +177,9 @@ window.LILA_CARTA = [
 
   { seccion: "Panadería y café", categoria: "Galletas", nombre: "Galleta con chips de chocolate", precio: 5000,
     contiene: "Gluten, Lácteos, Huevo", foto: "galleta-chips" },
+  { seccion: "Panadería y café", categoria: "Galletas", nombre: "Galleta S'more", precio: 6500,
+    descripcion: "Galleta con malvavisco y salsa de chocolate. La bola de helado es una adición aparte.",
+    contiene: "Gluten, Lácteos, Huevo", foto: "galleta-smore" },
 
   { seccion: "Panadería y café", categoria: "Mugs para pintar", nombre: "Mug personalizable", precio: 10000,
     descripcion: "Escoge tu mug y píntalo aquí, en Lila.", foto: "mugs-para-pintar" },
