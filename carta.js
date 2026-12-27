@@ -223,8 +223,8 @@ window.LILA_CARTA = [
     opciones: "Soda: Bretaña | Ginger; Borde: Sal pimienta | Sal Tajín" },
 
   { seccion: "Bebidas", categoria: "Jugos naturales", nombre: "Jugo natural", precio: 10000,
-    descripcion: "Pregunta por las frutas disponibles.",
-    contiene: "Lácteos (en leche)", opciones: "Preparación: En agua | En leche" },
+    descripcion: "Fresa, maracuyá, mandarina, mora o guanábana.",
+    contiene: "Lácteos (en leche)", opciones: "Sabor: Fresa | Maracuyá | Mandarina | Mora | Guanábana; Preparación: En agua | En leche" },
 
   { seccion: "Bebidas", categoria: "Malteadas", nombre: "Malteada de fresa", precio: 12000,
     descripcion: "A base de helado.", foto: "malteada-fresa" },
