@@ -117,6 +117,9 @@ window.LILA_CARTA = [
     descripcion: "Pan brioche o integral de semillas, queso burrata, jamón serrano, tomates cherry confitados y lechuga romana, con salsas de la casa.",
     contiene: "Gluten, Lácteos, Huevo, Mostaza", etiquetas: "Opción integral",
     opciones: "Pan: Brioche | Integral de semillas", foto: "sandwich-burrata" },
+  { seccion: "Cocina", categoria: "Sándwiches", nombre: "Gratinado de pollo", precio: 22000,
+    descripcion: "Sándwich de pollo desmechado bañado en salsa blanca, gratinado y terminado con queso parmesano.",
+    contiene: "Gluten, Lácteos", foto: "sandwich-gratinado-pollo" },
 
   { seccion: "Cocina", categoria: "Wraps", nombre: "Wrap de pulled pork", precio: 30000,
     descripcion: "Tortilla de harina de trigo dorada, cerdo desmechado en salsa BBQ, mozzarella, cebolla caramelizada y lechuga, con parmesano rallado.",
